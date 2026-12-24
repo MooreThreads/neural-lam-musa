@@ -10,6 +10,7 @@ from torch.utils.data import DataLoader
 
 # First-party
 from neural_lam import config as nlconfig
+from neural_lam import utils
 from neural_lam.create_graph_with_wmg import create_graph_from_datastore
 from neural_lam.datastore import DATASTORES
 from neural_lam.models import DeterministicForecastingModule
@@ -173,7 +174,7 @@ def test_single_batch(datastore_name, split):
     """
     datastore = init_datastore_example(datastore_name)
 
-    device_name = torch.device("cuda") if torch.cuda.is_available() else "cpu"
+    device_name = utils.default_torch_device()
 
     graph_name = "1level"
 

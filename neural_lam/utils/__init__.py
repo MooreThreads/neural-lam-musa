@@ -2,6 +2,16 @@
 
 # Local
 from .buffer_list import BufferList
+from .device import (
+    default_accelerator_name,
+    default_torch_device,
+    distributed_backend,
+    gpu_device_count,
+    is_gpu_available,
+    is_musa_available,
+    register_musa_accelerator,
+    set_current_device,
+)
 from .distributed import training_strategy
 from .graph import (
     compute_grid_input_dim,
@@ -30,19 +40,27 @@ __all__ = [
     "BufferList",
     "apply_time_crop",
     "compute_grid_input_dim",
+    "default_accelerator_name",
+    "default_torch_device",
+    "distributed_backend",
     "fractional_plot_bundle",
     "get_integer_time",
     "get_time_crop_slice",
     "get_time_step",
+    "gpu_device_count",
     "has_working_latex",
     "init_training_logger_metrics",
     "inverse_sigmoid",
     "inverse_softplus",
+    "is_gpu_available",
+    "is_musa_available",
     "load_and_register_graph",
     "load_graph",
     "log_on_rank_zero",
     "make_gnn_seq",
     "make_mlp",
+    "register_musa_accelerator",
+    "set_current_device",
     "setup_training_logger",
     "training_strategy",
     "zero_index_edge_index",

@@ -9,6 +9,7 @@ import torch
 
 # First-party
 from neural_lam import config as nlconfig
+from neural_lam import utils
 from neural_lam.create_graph_with_wmg import create_graph_from_datastore
 from neural_lam.datastore import DATASTORES
 from neural_lam.models import (
@@ -40,21 +41,18 @@ NUM_FUTURE_FORCING_STEPS = 1
 
 def build_trainer(sanity_check=False):
     """Build a one-epoch trainer on whatever devices are available."""
-    if torch.cuda.is_available():
-        device_name = "cuda"
+    device_name = utils.default_accelerator_name()
+    if device_name == "cuda":
         torch.set_float32_matmul_precision(
             "high"
         )  # Allows using Tensor Cores on A100s
 
-        if torch.cuda.device_count() < 2:
-            warnings.warn(
-                "Running test suite on a single CUDA device. "
-                "Multi-device testing still required.",
-                UserWarning,
-            )
-
-    else:
-        device_name = "cpu"
+    if device_name in ("cuda", "musa") and utils.gpu_device_count() < 2:
+        warnings.warn(
+            f"Running test suite on a single {device_name.upper()} device. "
+            "Multi-device testing still required.",
+            UserWarning,
+        )
 
     trainer = pl.Trainer(
         max_epochs=1,
@@ -62,7 +60,7 @@ def build_trainer(sanity_check=False):
         accelerator=device_name,
         # Dynamically allocate devices
         # to support single-GPU machines
-        devices=2 if torch.cuda.device_count() >= 2 else 1,
+        devices=2 if utils.gpu_device_count() >= 2 else 1,
         log_every_n_steps=1,
         # use `detect_anomaly` to ensure that we don't have NaNs popping up
         # during training

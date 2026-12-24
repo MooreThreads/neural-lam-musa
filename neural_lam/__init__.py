@@ -17,6 +17,8 @@ import neural_lam.models  # noqa: E402
 import neural_lam.utils  # noqa: E402
 import neural_lam.vis  # noqa: E402
 
+neural_lam.utils.register_musa_accelerator()
+
 # Local
 from .weather_dataset import WeatherDataset  # noqa: E402
 

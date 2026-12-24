@@ -15,7 +15,7 @@ from torch.utils.data.distributed import DistributedSampler
 from tqdm import tqdm
 
 # First-party
-from neural_lam import WeatherDataset
+from neural_lam import WeatherDataset, utils
 from neural_lam.datastore import init_datastore
 from neural_lam.utils import get_integer_time
 
@@ -160,7 +160,7 @@ def setup(rank: int, world_size: int) -> None:  # pylint: disable=redefined-oute
     os.environ["MASTER_ADDR"] = master_node
     os.environ["MASTER_PORT"] = "12355"
     dist.init_process_group(
-        "nccl" if torch.cuda.is_available() else "gloo",
+        utils.distributed_backend(),
         rank=rank,
         world_size=world_size,
     )
@@ -284,10 +284,14 @@ def main(
 
     if distributed:
         setup(rank, world_size)
-        device = torch.device(
-            f"cuda:{rank}" if torch.cuda.is_available() else "cpu"
-        )
-        torch.cuda.set_device(device) if torch.cuda.is_available() else None
+        if torch.cuda.is_available():
+            device = torch.device(f"cuda:{rank}")
+            torch.cuda.set_device(device)
+        elif utils.is_musa_available():
+            device = torch.device(f"musa:{rank}")
+            torch.musa.set_device(device)
+        else:
+            device = torch.device("cpu")
 
     # Setting this to the original value of the Oskarsson et al. paper (2023)
     # 65 forecast steps - 2 initial steps = 63

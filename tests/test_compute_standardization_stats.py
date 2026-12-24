@@ -80,6 +80,7 @@ def _run_distributed_stats(rank, world_size, n_samples, config_path, init_path):
     compute_standardization_stats.get_rank = lambda: rank
     compute_standardization_stats.get_world_size = lambda: world_size
     compute_standardization_stats.torch.cuda.is_available = lambda: False
+    compute_standardization_stats.utils.is_musa_available = lambda: False
 
     def setup(_rank, _world_size):
         compute_standardization_stats.dist.init_process_group(

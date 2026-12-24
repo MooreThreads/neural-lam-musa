@@ -19,6 +19,7 @@ from neural_lam.utils import (
     get_integer_time,
     get_time_crop_slice,
     get_time_step,
+    is_gpu_available,
 )
 
 
@@ -1265,7 +1266,7 @@ class WeatherDataModule(pl.LightningDataModule):
             shuffle=True,
             multiprocessing_context=self.multiprocessing_context,
             persistent_workers=self.num_workers > 0,
-            pin_memory=torch.cuda.is_available(),
+            pin_memory=is_gpu_available(),
         )
 
     def val_dataloader(self) -> torch.utils.data.DataLoader:
@@ -1284,7 +1285,7 @@ class WeatherDataModule(pl.LightningDataModule):
             shuffle=False,
             multiprocessing_context=self.multiprocessing_context,
             persistent_workers=self.num_workers > 0,
-            pin_memory=torch.cuda.is_available(),
+            pin_memory=is_gpu_available(),
         )
 
     def test_dataloader(self) -> torch.utils.data.DataLoader:
@@ -1303,5 +1304,5 @@ class WeatherDataModule(pl.LightningDataModule):
             shuffle=False,
             multiprocessing_context=self.multiprocessing_context,
             persistent_workers=self.num_workers > 0,
-            pin_memory=torch.cuda.is_available(),
+            pin_memory=is_gpu_available(),
         )

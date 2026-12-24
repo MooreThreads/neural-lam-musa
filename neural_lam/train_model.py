@@ -882,13 +882,11 @@ def fit(
     )
 
     # Instantiate model + trainer
-    if torch.cuda.is_available():
-        device_name = "cuda"
+    device_name = utils.default_accelerator_name()
+    if device_name == "cuda":
         torch.set_float32_matmul_precision(
             "high"
         )  # Allows using Tensor Cores on A100s
-    else:
-        device_name = "cpu"
 
     devices: int | str | list[int]
     if compute_config.devices == "auto" or compute_config.devices == ["auto"]:

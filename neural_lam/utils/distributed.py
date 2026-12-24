@@ -1,7 +1,7 @@
 """Utilities for distributed training configuration."""
 
-# Third-party
-import torch
+# Local
+from .device import gpu_device_count
 
 
 def training_strategy(
@@ -31,7 +31,7 @@ def training_strategy(
         num_nodes > 1
         or (isinstance(devices, list) and len(devices) > 1)
         or (isinstance(devices, int) and devices > 1)
-        or (devices == "auto" and torch.cuda.device_count() > 1)
+        or (devices == "auto" and gpu_device_count() > 1)
     )
     if distributed and find_unused_parameters:
         return "ddp_find_unused_parameters_true"
